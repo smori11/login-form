@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Вход в систему</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <nav class="header__nav" aria-label="Основная навигация">
+      <a class="header__logo" href="/">Logo</a>
+    </nav>
+  </header>
+
+  <main class="main">
+    <section class="login-card" aria-labelledby="login-title">
+      <h1 id="login-title">Вход в систему</h1>
+
+      <div class="social">
+        <button type="button" class="social__button" aria-label="Войти через GitHub">GitHub</button>
+        <button type="button" class="social__button" aria-label="Войти через Google">Google</button>
+      </div>
+
+      <p class="divider">или</p>
+
+      <form id="login-form" class="login-form" novalidate>
+        <div class="field">
+          <label for="login">Логин</label>
+          <input
+            id="login"
+            name="login"
+            type="text"
+            autocomplete="username"
+            required
+            minlength="3"
+            maxlength="20"
+            aria-describedby="login-error"
+          />
+          <p id="login-error" class="field__error" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="password">Пароль</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+            minlength="8"
+            aria-describedby="password-error"
+          />
+          <p id="password-error" class="field__error" aria-live="polite"></p>
+        </div>
+
+        <div class="field field--checkbox">
+          <input id="remember" name="remember" type="checkbox" />
+          <label for="remember">Сохранять сессию</label>
+        </div>
+
+        <button type="submit" class="submit-button">Войти</button>
+        <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Учебный проект</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
