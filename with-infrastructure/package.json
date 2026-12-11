@@ -1,0 +1,21 @@
+{
+  "name": "login-form-with-infrastructure",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Форма авторизации с инфраструктурой (pnpm, TS, Vite, ESLint, Prettier, Vitest)",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0",
+    "pnpm": ">=12.0.0"
+  },
+  "packageManager": "pnpm@12.29.0",
+  "scripts": {
+    "serve": "vite",
+    "build": "tsc --noEmit && vite build",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  }
+}
