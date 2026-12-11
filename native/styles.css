@@ -1,0 +1,365 @@
+
+/* ============================================
+   СБРОС НАТИВНЫХ СТИЛЕЙ (критерий 1.b.1)
+   Переопределяем стили для всех заголовков,
+   текста и контролов, чтобы форма выглядела
+   единообразно во всех браузерах.
+   ============================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Селектор по тегу (критерий 1.b.5.d) */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #1a1a1a;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Селектор по тегу */
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+/* Селектор по тегу */
+button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+/* Селектор по тегу */
+input {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Селектор по тегу */
+label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #4a4a4a;
+}
+
+/* ============================================
+   ШАПКА И ПОДВАЛ (критерий 1.a.1)
+   ============================================ */
+.header {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 400px;
+}
+
+.header__logo {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+.footer {
+  margin-top: auto;
+  background: rgba(0, 0, 0, 0.2);
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.875rem;
+}
+
+/* ============================================
+   КАРТОЧКА ФОРМЫ (критерий 1.a.5 — flex)
+   Обоснование выбора flex в README:
+   flex даёт предсказуемое выравнивание по
+   двум осям, не требует жёсткой сетки как grid
+   и не имеет ограничений табличной вёрстки.
+   ============================================ */
+.main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+/* Селектор по классу (критерий 1.b.5.a) */
+.login-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  padding: 2.5rem 2rem;
+  width: 100%;
+  max-width: 400px;
+}
+
+/* Селектор по id (критерий 1.b.5.c) */
+#login-title {
+  margin-bottom: 1.5rem;
+}
+
+/* ============================================
+   СОЦКНОПКИ
+   ============================================ */
+.social {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.social__button {
+  flex: 1;
+  padding: 0.75rem;
+  border-radius: 8px;
+  background: #f0f0f0;
+  color: #1a1a1a;
+  font-weight: 500;
+  /* transition (критерий 1.b.2) */
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+/* Псевдоселектор :hover (критерий 1.b.5.e) */
+.social__button:hover {
+  background: #e0e0e0;
+}
+
+/* Псевдоселектор :active */
+.social__button:active {
+  transform: scale(0.97);
+}
+
+.divider {
+  text-align: center;
+  color: #888;
+  font-size: 0.875rem;
+  margin: 1rem 0;
+  position: relative;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 40%;
+  height: 1px;
+  background: #e0e0e0;
+}
+
+.divider::before { left: 0; }
+.divider::after { right: 0; }
+
+/* ============================================
+   ПОЛЯ ФОРМЫ
+   ============================================ */
+/* Селектор по id */
+#login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.field label {
+  display: block;
+}
+
+/* Селектор по классу */
+.field input {
+  padding: 0.75rem 1rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  outline: none;
+  /* transition (критерий 1.b.2) — плавная подсветка при фокусе */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Псевдоселектор :focus (критерий 1.b.5.e) */
+.field input:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+/* Псевдоселектор :disabled (критерий 1.b.5.e) */
+.field input:disabled {
+  background: #f5f5f5;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Селектор по атрибуту (критерий 1.b.5.b) */
+input[type="password"] {
+  letter-spacing: 0.1em;
+}
+
+.field__error {
+  color: #e53935;
+  font-size: 0.75rem;
+  min-height: 1rem;
+}
+
+/* ============================================
+   KEYFRAME-АНИМАЦИЯ (критерий 1.b.3)
+   "Дрожащий" инпут при неверном вводе.
+   Добавляется классом .shake через JS.
+   ============================================ */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+.shake {
+  animation: shake 0.4s ease;
+  border-color: #e53935 !important;
+}
+
+/* ============================================
+   ГАЛОЧКА "СОХРАНЯТЬ СЕССИЮ"
+   ============================================ */
+.field--checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Селектор по атрибуту */
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #667eea;
+  cursor: pointer;
+}
+
+/* Псевдоселектор :checked (критерий 1.b.5.e) */
+input[type="checkbox"]:checked {
+  accent-color: #764ba2;
+}
+
+.field--checkbox label {
+  cursor: pointer;
+  user-select: none;
+}
+
+/* ============================================
+   КНОПКА "ВОЙТИ"
+   ============================================ */
+/* Селектор по классу */
+.submit-button {
+  padding: 0.875rem;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+  /* transition (критерий 1.b.2) */
+  transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.submit-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+.submit-button:active {
+  transform: translateY(0);
+}
+
+.submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.form-message {
+  text-align: center;
+  font-size: 0.875rem;
+  min-height: 1.25rem;
+  color: #4caf50;
+}
+
+.form-message--error {
+  color: #e53935;
+}
+
+/* ============================================
+   MEDIA QUERIES (критерий 1.b.4)
+   Обоснование брейкпоинтов в README:
+   768px — типичная ширина планшета в портретной
+   ориентации (iPad mini и аналоги).
+   480px — типичная ширина смартфона (iPhone SE
+   и большинство Android в портретной ориентации).
+   ============================================ */
+@media (max-width: 768px) {
+  .login-card {
+    padding: 2rem 1.5rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    background: #fff;
+  }
+
+  .header {
+    background: transparent;
+    backdrop-filter: none;
+  }
+
+  .header__logo {
+    color: #1a1a1a;
+  }
+
+  .main {
+    padding: 1rem;
+    align-items: flex-start;
+  }
+
+  .login-card {
+    box-shadow: none;
+    padding: 1rem 0.5rem;
+  }
+
+  .social {
+    flex-direction: column;
+  }
+
+  .footer {
+    background: transparent;
+    color: #666;
+  }
+}
